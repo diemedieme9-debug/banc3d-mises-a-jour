@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banc de câblage 3D — Téléchargement | DIEMEelec</title>
+<meta name="description" content="Téléchargez le simulateur DIEMEelec Banc de câblage 3D pour Windows : câblage d'armoire en 3D, automate API 16E/16S (LADDER, GRAFCET), folios électriques, exercices et examens. Essai gratuit 30 jours.">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  travail / produit pédagogique professionnel
+   IDEA   une plaque signalétique d'armoire électrique : bandeau bleu nuit, repères cyan, cartouche technique
+   PICTURE la vraie capture du banc câblé, grande, posée dans le bandeau
+   COLOUR bleu nuit #0b1329, cyan électrique #0284c7 / #38bdf8, blanc, gris ardoise
+   TYPE   Inter (la police du logo), chiffres tabulaires pour la fiche technique
+   LAYOUT bandeau : titre + bouton à gauche, capture à droite ; téléphone : titre, bouton, capture */
+:root{--nuit:#0b1329;--nuit2:#111c38;--cyan:#0284c7;--cyan2:#38bdf8;--encre:#0f172a;--gris:#475569;--fin:#e2e8f0;--fond:#f6f8fb;--ok:#0f8a4f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;color:var(--encre);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+.w{max-width:1180px;margin:0 auto;padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.12;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+.sur{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+
+/* ---- bandeau ---- */
+header{background:radial-gradient(1200px 500px at 85% 10%,#13306b 0%,transparent 60%),var(--nuit);color:#e8eef8;padding:22px 0 64px}
+nav{display:flex;align-items:center;gap:18px;margin-bottom:54px}
+nav .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.01em}
+nav .logo svg{width:34px;height:40px}
+nav .logo span b{color:var(--cyan2);font-weight:700}
+nav .liens{margin-left:auto;display:flex;gap:22px;font-size:14.5px}
+nav .liens a{color:#b9c6dc;text-decoration:none}
+nav .liens a:hover{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,56px);font-weight:900;color:#fff}
+.hero h1 em{font-style:normal;color:var(--cyan2)}
+.hero p.acc{font-size:18.5px;color:#c4d0e3;margin:18px 0 28px;max-width:34em}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--cyan);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px 26px;border-radius:12px;box-shadow:0 10px 30px rgba(2,132,199,.35);transition:background .15s,transform .15s}
+.dl:hover{background:#0369a1;transform:translateY(-1px)}
+.dl svg{width:22px;height:22px}
+.meta{margin-top:14px;font-size:14px;color:#9fb0ca;font-variant-numeric:tabular-nums}
+.meta b{color:#e8eef8;font-weight:600}
+.essai{display:inline-block;margin-top:18px;font-size:14px;color:#d7f3e4;background:rgba(15,138,79,.22);border:1px solid rgba(74,222,128,.35);padding:6px 12px;border-radius:999px}
+.capture{border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(56,189,248,.25)}
+.capture img{display:block;width:100%;height:auto}
+
+/* ---- sections ---- */
+section{padding:84px 0}
+section.gris{background:var(--fond)}
+.intro{max-width:46em;margin-bottom:42px}
+.intro p{color:var(--gris);font-size:17.5px;margin:12px 0 0}
+.fonc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.f{background:#fff;border:1px solid var(--fin);border-radius:14px;padding:24px}
+.f .ic{width:44px;height:44px;border-radius:10px;background:#e0f2fe;color:var(--cyan);display:grid;place-items:center;margin-bottom:14px}
+.f .ic svg{width:24px;height:24px}
+.f h3{font-size:18.5px;font-weight:700;margin-bottom:6px}
+.f p{margin:0;color:var(--gris);font-size:15.5px}
+
+.galerie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--fin);box-shadow:0 12px 30px rgba(15,23,42,.08)}
+figcaption{font-size:15px;color:var(--gris);margin-top:10px}
+figcaption b{color:var(--encre)}
+
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:e;list-style:none;padding:0;margin:0}
+.etapes li{position:relative;padding:56px 20px 22px;background:#fff;border:1px solid var(--fin);border-radius:14px;font-size:15.5px;color:var(--gris)}
+.etapes li::before{counter-increment:e;content:counter(e);position:absolute;top:18px;left:20px;width:30px;height:30px;border-radius:50%;background:var(--nuit);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.etapes li b{color:var(--encre);display:block;margin-bottom:4px;font-size:16.5px}
+.note{margin-top:22px;background:#fff8e6;border:1px solid #f5d48a;border-radius:12px;padding:14px 18px;font-size:15px;color:#6b4e0e}
+
+.prix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:34px}
+.p{border:1px solid var(--fin);border-radius:16px;padding:26px;background:#fff;display:flex;flex-direction:column}
+.p.vedette{border:2px solid var(--cyan);box-shadow:0 14px 40px rgba(2,132,199,.14)}
+.p .t{font-weight:700;font-size:17px}
+.p .m{font-size:38px;font-weight:900;letter-spacing:-.03em;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.p .m small{font-size:16px;font-weight:600;color:var(--gris);letter-spacing:0}
+.p ul{margin:14px 0 0;padding-left:20px;color:var(--gris);font-size:15px}
+.p .badge{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--cyan);color:#fff;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start;background:var(--nuit);color:#d7e1f0;border-radius:18px;padding:34px}
+.act h3{color:#fff;font-size:22px;margin-bottom:12px}
+.act ol{margin:0;padding-left:22px}
+.act li{margin:6px 0}
+.act code{background:#1c2b52;color:#7dd3fc;padding:2px 7px;border-radius:6px;font:600 14px Consolas,monospace}
+.act p{margin:0 0 10px}
+
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--fin);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--cyan);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--gris)}
+.tech{width:100%;border-collapse:collapse;font-size:15px}
+.tech td{padding:8px 0;border-bottom:1px solid var(--fin);vertical-align:top}
+.tech td:first-child{color:var(--gris);width:42%;padding-right:16px}
+
+.final{background:var(--nuit);color:#c4d0e3;text-align:center;padding:72px 0}
+.final h2{color:#fff;margin-bottom:12px}
+.final p{margin:0 0 26px}
+footer{background:#070d1d;color:#8193b2;font-size:14px;padding:26px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer a{color:#b9c6dc}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:34px}
+  .fonc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .etapes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prix{grid-template-columns:minmax(0,1fr)}
+  .act{grid-template-columns:minmax(0,1fr)}
+  nav .liens{display:none}
+}
+@media (max-width:600px){
+  section{padding:60px 0}
+  .fonc,.galerie,.etapes{grid-template-columns:minmax(0,1fr)}
+  .dl{width:100%;justify-content:center}
+  header{padding-bottom:48px}
+  nav{margin-bottom:34px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <nav>
+      <a class="logo" href="#"><svg viewBox="-115 -165 282 330" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 0,-140 C 95,-140 155,-80 155,0 C 155,80 95,140 0,140" stroke="#0EA5E9" stroke-width="22"/><path d="M 10,-100 C 70,-100 115,-55 115,0 C 115,55 70,100 10,100" stroke="#38BDF8" stroke-width="12" stroke-dasharray="160 30"/><path d="M 20,-60 C 50,-60 75,-30 75,0 C 75,30 50,60 20,60" stroke="#7DD3FC" stroke-width="9"/></g><g fill="#38BDF8" stroke="#0b1329" stroke-width="3"><circle cx="155" cy="0" r="10"/><circle cx="132" cy="-70" r="8"/><circle cx="132" cy="70" r="8"/><circle cx="75" cy="0" r="7"/><circle cx="50" cy="-45" r="6"/><circle cx="50" cy="45" r="6"/></g><path d="M -75,-155 L -10,-155 L -45,-15 L 10,-15 L -85,155 L -50,15 L -105,15 Z" fill="#38BDF8" stroke="#fff" stroke-width="7" stroke-miterlimit="4"/></svg><span>DIEME<b>elec</b></span></a>
+      <div class="liens"><a href="#fonctions">Fonctions</a><a href="#installation">Installation</a><a href="#licence">Licence et tarifs</a><a href="#questions">Questions</a></div>
+    </nav>
+    <div class="hero">
+      <div>
+        <div class="sur" style="color:#7dd3fc">Simulateur électrotechnique pour Windows</div>
+        <h1>Banc de câblage <em>3D</em></h1>
+        <p class="acc">Câblez une armoire électrique en 3D, programmez l'automate API 16 entrées / 16 sorties et préparez les épreuves de câblage et de dépannage, sur PC et sans Internet.</p>
+        <a class="dl" id="dl" href="https://github.com/diemedieme9-debug/banc3d-mises-a-jour/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span id="dlTxt">Télécharger pour Windows</span>
+        </a>
+        <div class="meta" id="meta">Windows 10 / 11 · 64 bits · installateur en français</div>
+        <div class="essai">✓ Essai gratuit de 30 jours, toutes fonctions incluses</div>
+      </div>
+      <div class="capture"><img src="img/banc-3d.jpg" alt="Le banc de câblage 3D entièrement câblé : armoire avec automate, pupitre de commande, convoyeur, moteur et vérins" width="1367" height="596"></div>
+    </div>
+  </div>
+</header>
+
+<section id="fonctions">
+  <div class="w">
+    <div class="intro">
+      <div class="sur">Fonctions</div>
+      <h2>Tout le banc d'atelier, sur l'ordinateur</h2>
+      <p>Le banc reproduit une armoire réelle : platine perforée, rails DIN, goulottes, appareillage, pupitre de commande et partie opérative (moteur asynchrone, convoyeur, vérins pneumatiques, lampes). Chaque borne se câble et le simulateur calcule les potentiels en temps réel.</p>
+    </div>
+    <div class="fonc">
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h6v10H4zM14 7h6v10h-6z"/><path d="M10 10c2 0 2 4 4 4"/></svg></div><h3>Câblage en 3D</h3><p>Conducteurs aux couleurs normalisées, sections, multimètre, mise sous tension, protections qui déclenchent en cas de court-circuit.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h2M7 13h2M12 9h5M12 13h5"/></svg></div><h3>Automate API 16E/16S</h3><p>Programmation en texte, en LADDER et en GRAFCET (NF EN 60848), forçages des entrées et sorties, programmes exemples.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z"/><path d="M8 12h8M8 16h5"/></svg></div><h3>Folios électriques</h3><p>Schémas aux symboles NF EN 60617 pour chaque exercice, folios LADDER et GRAFCET, impression ou PDF du dossier complet.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div><h3>Exercices et examens</h3><p>Exercices progressifs corrigés automatiquement, mode examen chronométré noté sur 20 avec relevé de note imprimable.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Dépannage</h3><p>Pannes cachées à localiser au multimètre, en entraînement ou en examen chronométré avec indices.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg></div><h3>Suivi des candidats</h3><p>Historique des notes, moyennes et taux de réussite par candidat, export CSV pour le tableur.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gris">
+  <div class="w">
+    <div class="intro"><div class="sur">Aperçu</div><h2>Le logiciel en images</h2></div>
+    <div class="galerie">
+      <figure><img src="img/interface.jpg" alt="Interface complète : volet de câblage, banc 3D câblé et éditeur de programme de l'automate" loading="lazy" width="1367" height="596"><figcaption><b>L'interface de travail</b> : couleurs de conducteurs, banc câblé et programme de l'automate en cours d'exécution.</figcaption></figure>
+      <figure><img src="img/folio.jpg" alt="Folio électrique de l'alimentation de la partie commande avec son cartouche" loading="lazy" width="1367" height="596"><figcaption><b>Les folios électriques</b> de chaque exercice, avec cartouche, imprimables en PDF.</figcaption></figure>
+      <figure><img src="img/grafcet.jpg" alt="Éditeur GRAFCET avec étapes, transitions et actions" loading="lazy" width="1367" height="596"><figcaption><b>L'éditeur GRAFCET</b> : étapes, transitions, divergences, transfert direct dans l'automate.</figcaption></figure>
+      <figure style="align-self:center"><table class="tech"><tbody>
+        <tr><td>Système</td><td>Windows 10 ou 11, 64 bits</td></tr>
+        <tr><td>Mémoire</td><td>4 Go recommandés</td></tr>
+        <tr><td>Carte graphique</td><td>compatible WebGL 2 (tout PC récent)</td></tr>
+        <tr><td>Écran</td><td>1366 × 768 minimum</td></tr>
+        <tr><td>Espace disque</td><td>environ 400 Mo</td></tr>
+        <tr><td>Internet</td><td>non requis (seulement pour les mises à jour)</td></tr>
+      </tbody></table><figcaption style="margin-top:14px"><b>Configuration nécessaire</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="installation">
+  <div class="w">
+    <div class="intro"><div class="sur">Installation</div><h2>Installé en deux minutes</h2></div>
+    <ol class="etapes">
+      <li><b>Téléchargez</b>l'installateur avec le bouton bleu (environ 120 Mo).</li>
+      <li><b>Lancez-le</b>, acceptez le contrat de licence et choisissez le dossier d'installation.</li>
+      <li><b>Ouvrez</b>« Banc de câblage 3D » depuis le bureau ou le menu Démarrer.</li>
+      <li><b>Travaillez</b> : l'essai gratuit de 30 jours démarre, toutes les fonctions sont disponibles.</li>
+    </ol>
+    <div class="note"><b>Message « Windows a protégé votre ordinateur » ?</b> C'est l'avertissement habituel de Windows pour les logiciels d'éditeurs indépendants. Cliquez sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.</div>
+  </div>
+</section>
+
+<section id="licence" class="gris">
+  <div class="w">
+    <div class="intro"><div class="sur">Licence et tarifs</div><h2>Essayez gratuitement, puis activez</h2><p>Chaque licence est liée à un ordinateur. Elle s'active hors ligne avec une clé personnelle et reste valable après les mises à jour.</p></div>
+    <div class="prix">
+      <div class="p"><div class="t">Essai</div><div class="m">0 <small>FCFA</small></div><div style="color:var(--gris)">30 jours</div><ul><li>Toutes les fonctions</li><li>Folios marqués « Version d'essai »</li><li>Aucune inscription</li></ul></div>
+      <div class="p"><div class="t">Licence 1 an</div><div class="m">5 000 <small>FCFA</small></div><div style="color:var(--gris)">par ordinateur</div><ul><li>Toutes les fonctions pendant 12 mois</li><li>Mises à jour incluses</li><li>Nom du titulaire sur les folios et relevés</li></ul></div>
+      <div class="p vedette"><span class="badge">Le plus avantageux</span><div class="t">Licence à vie</div><div class="m">15 000 <small>FCFA</small></div><div style="color:var(--gris)">par ordinateur</div><ul><li>Utilisation sans limite de durée</li><li>Mises à jour incluses</li><li>Établissements : licence pour tous les postes sur demande</li></ul></div>
+    </div>
+    <div class="act">
+      <div>
+        <h3>Activer votre licence</h3>
+        <ol>
+          <li>Dans le logiciel, ouvrez <b>Aide › Licence…</b> (ou cliquez sur le badge 🎁 en haut à droite).</li>
+          <li>Copiez votre <b>code machine</b>, par exemple <code>7KQ2-M9XA-3TRF</code>.</li>
+          <li>Réglez la licence choisie et envoyez le code machine avec la référence du paiement.</li>
+          <li>Collez la clé reçue dans la fenêtre d'activation et cliquez sur <b>Activer</b>.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Paiement</h3>
+        <p>Wave, Orange Money, virement ou PayPal.</p>
+        <p>Le numéro de paiement et les coordonnées de DIEMEelec sont indiqués dans la fenêtre d'activation du logiciel. La clé vous est envoyée dès réception du paiement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="w faq">
+    <div class="intro"><div class="sur">Questions fréquentes</div><h2>Bon à savoir</h2></div>
+    <details><summary>Faut-il une connexion Internet ?</summary><p>Non. Le logiciel fonctionne entièrement hors ligne, y compris l'activation de la licence. Internet sert seulement à recevoir les mises à jour.</p></details>
+    <details><summary>Comment se passent les mises à jour ?</summary><p>Automatiquement : quand une nouvelle version est publiée, le logiciel la télécharge en arrière-plan et vous propose de redémarrer. Si vous choisissez « Plus tard », elle s'installe à la prochaine fermeture. Votre licence, vos réglages et votre travail sont conservés.</p></details>
+    <details><summary>Je change d'ordinateur, que faire ?</summary><p>Retirez la licence de l'ancien poste (Aide › Licence › Retirer la licence), installez le logiciel sur le nouveau, puis demandez une nouvelle clé en envoyant le nouveau code machine.</p></details>
+    <details><summary>Nous sommes un établissement avec plusieurs postes</summary><p>Une licence d'établissement peut couvrir tous les postes de votre salle de formation. Contactez DIEMEelec avec le nombre de postes.</p></details>
+    <details><summary>Que deviennent mes données ?</summary><p>Tout reste sur votre ordinateur : câblages, notes des candidats, réglages. Le logiciel ne collecte et n'envoie aucune donnée personnelle.</p></details>
+    <details><summary>Puis-je essayer avant d'acheter ?</summary><p>Oui : l'essai de 30 jours donne accès à toutes les fonctions, sans inscription. À la fin de l'essai, une clé de licence est nécessaire pour continuer.</p></details>
+  </div>
+</section>
+
+<div class="final">
+  <div class="w">
+    <h2>Prêt à câbler ?</h2>
+    <p>Téléchargez le banc et commencez votre essai gratuit de 30 jours.</p>
+    <a class="dl" id="dl2" href="https://github.com/diemedieme9-debug/banc3d-mises-a-jour/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Télécharger pour Windows</span></a>
+  </div>
+</div>
+
+<footer>
+  <div class="w">
+    <span>© <span id="an">2026</span> DIEMe_ELEC_LTAP · DIEMEelec — Ingénierie &amp; solutions électriques</span>
+    <span><a href="https://github.com/diemedieme9-debug/banc3d-mises-a-jour/releases">Toutes les versions</a></span>
+  </div>
+</footer>
+
+<script>
+// lien direct vers l'installateur de la dernière version publiée (sinon : page des versions)
+(async () => {
+  document.getElementById('an').textContent = new Date().getFullYear();
+  try {
+    const r = await fetch('https://api.github.com/repos/diemedieme9-debug/banc3d-mises-a-jour/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) return;
+    const rel = await r.json();
+    const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
+    if (!exe) return;
+    for (const id of ['dl', 'dl2']) document.getElementById(id).href = exe.browser_download_url;
+    const v = String(rel.tag_name || '').replace(/^v/, '');
+    const mo = Math.round(exe.size / 1048576);
+    const date = new Date(rel.published_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('dlTxt').textContent = 'Télécharger la version ' + v;
+    const m = document.getElementById('meta');
+    m.textContent = '';
+    const add = (t, b) => { if (b) { const e = document.createElement('b'); e.textContent = t; m.appendChild(e); } else m.appendChild(document.createTextNode(t)); };
+    add('Version ' + v, true); add(' · ' + mo + ' Mo · publiée le ' + date + ' · Windows 10 / 11, 64 bits');
+  } catch (e) { /* le lien vers la page des versions reste valable */ }
+})();
+</script>
+</body>
+</html>
